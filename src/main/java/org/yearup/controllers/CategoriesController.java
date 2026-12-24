@@ -3,6 +3,7 @@ package org.yearup.controllers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Category;
@@ -15,10 +16,10 @@ import java.util.List;
 // add the annotations to make this a REST controller
 @RestController
 // add the annotation to make this controller the endpoint for the following url
-@RequestMapping("/api/categories")
+@RequestMapping("categories")
     // http://localhost:8080/categories
 // add annotation to allow cross site origin requests
-@CrossOrigin(origins = "*")
+@CrossOrigin
 public class CategoriesController
 {
     private CategoryService categoryService;
@@ -35,6 +36,7 @@ public class CategoriesController
     // add the appropriate annotation for a get action
 
     @GetMapping
+    @PreAuthorize("permitAll()")
     public ResponseEntity<List<Category>> getAll() {
         List<Category> categories = categoryService.getAllCategories();
         // find and return all categories
@@ -56,14 +58,17 @@ public class CategoriesController
 
     // the url to return all products in category 1 would look like this
     // https://localhost:8080/categories/1/products
-    @GetMapping("{categoryId}/products")
-    public List<Product> getProductsById(@PathVariable int categoryId)
-    {
+    @GetMapping("/{categoryId}/products")
+    public ResponseEntity<List<Product>> getProductsById(@PathVariable int categoryId) {
+
+        List<Product> products = productService.listByCategoryId(categoryId);
+
         // get a list of product by categoryId
-        return null;
+        return ResponseEntity.ok(products);
     }
 
     // add annotation to call this method for a POST action
+
     // add annotation to ensure that only an ADMIN can call this function
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {

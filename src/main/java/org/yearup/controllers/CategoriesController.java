@@ -1,8 +1,10 @@
 package org.yearup.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
 import org.yearup.service.CategoryService;
@@ -13,7 +15,7 @@ import java.util.List;
 // add the annotations to make this a REST controller
 @RestController
 // add the annotation to make this controller the endpoint for the following url
-@RequestMapping("api/categories")
+@RequestMapping("/api/categories")
     // http://localhost:8080/categories
 // add annotation to allow cross site origin requests
 @CrossOrigin(origins = "*")
@@ -24,20 +26,32 @@ public class CategoriesController
 
 
     // create an Autowired constructor to inject the categoryService and productService
-
-    // add the appropriate annotation for a get action
-
-    public List<Category> getAll()
-    {
-        // find and return all categories
-        return null;
+    @Autowired
+    public CategoriesController(CategoryService categoryService, ProductService productService){
+        this.categoryService = categoryService;
+        this.productService = productService;
     }
 
     // add the appropriate annotation for a get action
-    public Category getById(@PathVariable int id)
-    {
+
+    @GetMapping
+    public ResponseEntity<List<Category>> getAll() {
+        List<Category> categories = categoryService.getAllCategories();
+        // find and return all categories
+        return ResponseEntity.ok(categories);
+    }
+
+    // add the appropriate annotation for a get action
+    @GetMapping("/{id}")
+    public ResponseEntity<Category> getById(@PathVariable int id) {
+        Category categories = categoryService.getById(id);
+
         // get the category by id
-        return null;
+
+        if (categories == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return ResponseEntity.ok().body(categories);
     }
 
     // the url to return all products in category 1 would look like this

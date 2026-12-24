@@ -84,10 +84,10 @@ public class CategoriesController
     // add annotation to ensure that only an ADMIN can call this function
     @PutMapping
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public Category updateCategory(@PathVariable int id, @RequestBody Category category) {
+    public ResponseEntity<Category> updateCategory(@PathVariable int id, @RequestBody Category category) {
         Category updated = this.categoryService.update(id, category);
         // update the category by id and return the updated category (200 OK)
-        return null;
+        return ResponseEntity.status(HttpStatus.OK).body(updated);
     }
 
 

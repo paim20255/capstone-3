@@ -45,6 +45,7 @@ public class CategoriesController
 
     // add the appropriate annotation for a get action
     @GetMapping("/{id}")
+    @PreAuthorize("permitAll()")
     public ResponseEntity<Category> getById(@PathVariable int id) {
         Category categories = categoryService.getById(id);
 
@@ -59,6 +60,7 @@ public class CategoriesController
     // the url to return all products in category 1 would look like this
     // https://localhost:8080/categories/1/products
     @GetMapping("/{categoryId}/products")
+    @PreAuthorize("permitAll()")
     public ResponseEntity<List<Product>> getProductsById(@PathVariable int categoryId) {
 
         List<Product> products = productService.listByCategoryId(categoryId);
@@ -70,10 +72,12 @@ public class CategoriesController
     // add annotation to call this method for a POST action
 
     // add annotation to ensure that only an ADMIN can call this function
-    public ResponseEntity<Category> addCategory(@RequestBody Category category)
-    {
+    @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    public ResponseEntity<Category> addCategory(@RequestBody Category category) {
+        Category createCategory = this.categoryService.create(category);
         // insert the category and return it with status 201 Created
-        return null;
+        return ResponseEntity.status(HttpStatus.CREATED).body(createCategory);
     }
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId

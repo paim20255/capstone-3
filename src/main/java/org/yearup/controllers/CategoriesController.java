@@ -87,6 +87,7 @@ public class CategoriesController
     public ResponseEntity<Category> updateCategory(@PathVariable int id, @RequestBody Category category) {
         Category updated = this.categoryService.update(id, category);
         // update the category by id and return the updated category (200 OK)
+
         return ResponseEntity.status(HttpStatus.OK).body(updated);
     }
 

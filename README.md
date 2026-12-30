@@ -51,6 +51,7 @@ capstone-3/
 ├── .gitignore
 ├── backend/          # Java REST API (Maven project)
 │   └── pom.xml
+├── docs/             # README images
 └── frontend/         # Website
     ├── index.html    # Storefront (self-contained page)
     └── assets/       # Product images and logo
@@ -58,7 +59,7 @@ capstone-3/
 
 ## Getting Started
 
-### How To Run
+### Prerequisites
 
 - Java JDK (version used by the backend project)
 - IntelliJ IDEA (or another Java IDE)
@@ -73,9 +74,10 @@ capstone-3/
 
 ### 2. Run the frontend
 
-Open the frontend folder and open index.html in your browser.
+Open the `frontend` folder and open `index.html` in your browser.
+
 The frontend automatically connects to the backend at
-http://localhost:8080. Make sure the backend is running first.
+`http://localhost:8080`. Make sure the backend is running first.
 
 ## API Overview
 
@@ -100,8 +102,7 @@ or payments.
 One piece of code I found interesting is the product update method in the
 backend service layer:
 
-
-
+![Product update method](docs/interesting-code.png)
 
 
 ## Author

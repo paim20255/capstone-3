@@ -2,6 +2,7 @@ package org.yearup.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.User;
@@ -29,7 +30,7 @@ public class ShoppingCartController
 
 
     // each method in this controller requires a Principal object as a parameter
-
+    @GetMapping("")
     public ShoppingCart getCart(Principal principal)
     {
         // get the currently logged in username

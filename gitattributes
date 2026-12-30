@@ -1,0 +1,4 @@
+# The frontend is a single self-contained HTML file, so its size
+# would otherwise dominate GitHub's language statistics.
+# Mark it as generated so the repo language reflects the Java backend.
+frontend/index.html linguist-generated=true

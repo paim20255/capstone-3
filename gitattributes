@@ -1,6 +1,0 @@
-# The frontend is a single self-contained HTML file, so its size
-# would otherwise dominate GitHub's language statistics.
-# Mark the frontend as generated/vendored so the repo language
-# reflects the Java backend.
-frontend/** linguist-generated=true linguist-vendored=true
-*.html linguist-generated=true linguist-vendored=true

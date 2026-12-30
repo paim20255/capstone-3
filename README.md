@@ -59,7 +59,7 @@ capstone-3/
 
 ## Getting Started
 
-### Prerequisites
+### How To RUN!!
 
 - Java JDK (version used by the backend project)
 - IntelliJ IDEA (or another Java IDE)

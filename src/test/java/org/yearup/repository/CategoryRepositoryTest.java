@@ -28,8 +28,9 @@ class CategoryRepositoryTest {
         entityManager.clear();
 
         Category categoryName = this.categoryRepository.findByName("Console Games").get(0);
-
-
+        String actual = categoryName.getDescription();
+        String expected = "Latest games for PlayStation, Xbox, and Nintendo platforms.";
+        assertEquals(expected, actual);
 
     }
 

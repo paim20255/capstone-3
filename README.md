@@ -70,32 +70,14 @@ capstone-3/
 1. Open the `capstone-3` folder in IntelliJ IDEA (open the folder, not the
    `pom.xml`).
 2. Right-click `backend/pom.xml` and choose **Add as Maven Project**.
-3. Run the backend application. The API listens on `http://localhost:8080`.
+3. Run the backend application.
 
 ### 2. Run the frontend
 
 Open the `frontend` folder and open `index.html` in your browser.
 
-The frontend automatically connects to the backend at
-`http://localhost:8080`. Make sure the backend is running first.
-
-## API Overview
-
-| Method | Endpoint                    | Description                              |
-| ------ | --------------------------- | ---------------------------------------- |
-| GET    | `/products`                 | List products (supports `cat`, `subCategory`, `minPrice`, `maxPrice` filters) |
-| GET    | `/categories`               | List product categories                  |
-| POST   | `/register`                 | Create a user account                    |
-| POST   | `/login`                    | Log in and receive an auth token         |
-| GET    | `/profile`                  | Get the logged-in user's profile         |
-| PUT    | `/profile`                  | Update the logged-in user's profile      |
-| GET    | `/cart`                     | Get the logged-in user's cart            |
-| POST   | `/cart/products/{id}`       | Add a product to the cart                |
-| DELETE | `/cart`                     | Empty the cart                           |
-
-Authenticated requests send the token as an `Authorization: Bearer <token>`
-header. Checkout is a front-end demo flow; the API does not process orders
-or payments.
+The frontend automatically connects to the backend at 
+Make sure the backend is running first.
 
 ## Interesting Code
 
@@ -103,7 +85,6 @@ One piece of code I found interesting is the product update method in the
 backend service layer:
 
 ![Product update method](docs/interesting-code.png)
-
 
 ## Author
 
